@@ -3,7 +3,7 @@
 :root {
   --bg: #ffffff;
   --surface: #f6f6f5;
-  --grid: #f0efed;
+  --grid: #e7e3dc;
   --border: #e5e4e1;
   --border-strong: #d2d0cc;
   --text: #15171a;
@@ -24,7 +24,7 @@
 :root[data-theme='dark'] {
   --bg: #07090d;
   --surface: #0b0f15;
-  --grid: #0d1219;
+  --grid: #18222e;
   --border: #161d26;
   --border-strong: #27323f;
   --text: #e8edf2;
@@ -49,9 +49,6 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -94,6 +91,22 @@ p {
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 24px;
+}
+
+/* Tło: ścieżki i przelotki jak na płytce drukowanej.
+   Osobna warstwa zamiast background-image, żeby wzór brał kolor z motywu. */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--grid);
+}
+
+.bg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Mono-labelka: kategoria, data, podpis techniczny */
@@ -195,10 +208,6 @@ p {
 }
 
 @media (max-width: 720px) {
-  body {
-    background-size: 32px 32px;
-  }
-
   .section {
     padding: 64px 0;
   }

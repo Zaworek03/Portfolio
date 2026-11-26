@@ -22,6 +22,9 @@ export const ui = {
     'projects.title': 'Projekty',
     'projects.tech': 'Technologie',
     'about.title': 'O mnie',
+    'about.lead': 'Student mechatroniki, który najchętniej prowadzi projekt od szkicu do działającego prototypu.',
+    'about.photoAlt': 'Bartosz Zawłocki',
+    'about.cert': 'Certyfikat',
     'skills.title': 'Umiejętności',
     'contact.title': 'Kontakt',
     'contact.lead': 'Praktyki, współpraca albo pytanie o projekt — napisz.',
@@ -54,6 +57,9 @@ export const ui = {
     'projects.title': 'Projects',
     'projects.tech': 'Technologies',
     'about.title': 'About',
+    'about.lead': 'A mechatronics student who likes taking a project from the first sketch to a working prototype.',
+    'about.photoAlt': 'Bartosz Zawłocki',
+    'about.cert': 'Certification',
     'skills.title': 'Skills',
     'contact.title': 'Contact',
     'contact.lead': 'Internships, collaboration or a question about a project — get in touch.',
@@ -80,6 +86,10 @@ export function useTranslations(lang: Lang) {
 
 export function homePath(lang: Lang) {
   return url(lang === 'pl' ? '' : 'en/');
+}
+
+export function aboutPath(lang: Lang) {
+  return url(lang === 'pl' ? 'o-mnie/' : 'en/about/');
 }
 
 export function projectPath(lang: Lang, slug: string) {

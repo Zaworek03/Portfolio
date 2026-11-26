@@ -1,0 +1,234 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import bartosz from '../assets/bartosz.jpg';
+import cswa from '../assets/cswa.png';
+import { site, siteText } from '../data/site';
+import { aboutPath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const text = siteText[lang];
+---
+
+<Base
+  lang={lang}
+  alternate={aboutPath(lang === 'pl' ? 'en' : 'pl')}
+  title={t('about.title')}
+  description={t('about.lead')}
+>
+  <header class="head">
+    <div class="container">
+      <p class="label">{text.role} · {text.location}</p>
+      <h1>{t('about.title')}</h1>
+      <p class="lead">{t('about.lead')}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container layout">
+      <figure class="photo">
+        <Image
+          src={bartosz}
+          alt={t('about.photoAlt')}
+          widths={[400, 800]}
+          sizes="(max-width: 800px) 100vw, 380px"
+          loading="eager"
+        />
+        <figcaption class="label">{site.name}</figcaption>
+      </figure>
+
+      <div class="text">
+        {text.about.map((paragraph) => <p>{paragraph}</p>)}
+
+        <a
+          class="badge"
+          href="https://www.credly.com/badges/0803862d-f325-4ea4-9b01-9cfc5996a36e/public_url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image src={cswa} alt="" widths={[128, 256]} sizes="64px" loading="lazy" />
+          <span>
+            <span class="label">{t('about.cert')}</span>
+            <strong>Certified SOLIDWORKS Design Associate</strong>
+            <span class="label">Dassault Systèmes · 2026</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="umiejetnosci" class="section">
+    <div class="container split">
+      <h2 class="section-title" data-num="02">{t('skills.title')}</h2>
+      <dl class="skills">
+        {
+          text.skills.map((group) => (
+            <div>
+              <dt>{group.group}</dt>
+              <dd>{group.items.join(' · ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding: 72px 0 8px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: -0.04em;
+    margin: 12px 0 18px;
+  }
+
+  .lead {
+    font-size: clamp(17px, 2vw, 20px);
+    color: var(--text-muted);
+    max-width: 48ch;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .photo {
+    margin: 0;
+    position: sticky;
+    top: 96px;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .photo figcaption {
+    margin-top: 12px;
+  }
+
+  .text {
+    display: grid;
+    gap: 20px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 200ms var(--ease);
+  }
+
+  .badge:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .badge :global(img) {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+
+  .badge > span {
+    display: grid;
+    gap: 3px;
+  }
+
+  .badge strong {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+
+  .split .section-title {
+    margin-bottom: 0;
+  }
+
+  .skills {
+    margin: 0;
+    display: grid;
+  }
+
+  .skills div {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills div:first-child {
+    padding-top: 0;
+  }
+
+  .skills div:last-child {
+    border-bottom: 0;
+  }
+
+  .skills dt {
+    font-weight: 500;
+  }
+
+  .skills dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 800px) {
+    .head {
+      padding: 48px 0 0;
+    }
+
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .photo {
+      position: static;
+      max-width: 320px;
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .skills div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+</style>

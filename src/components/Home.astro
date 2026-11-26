@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import cswa from '../assets/cswa.png';
 import ProjectCard from './ProjectCard.astro';
 import { site, siteText } from '../data/site';
 import { getProjects } from '../i18n/projects';
@@ -61,49 +59,10 @@ const projects = await getProjects(lang);
     </div>
   </section>
 
-  <!-- O MNIE -->
-  <section id="o-mnie" class="section">
-    <div class="container split">
-      <h2 class="section-title" data-num="02">{t('about.title')}</h2>
-      <div class="about-text">
-        {text.about.map((paragraph) => <p>{paragraph}</p>)}
-        <a
-          class="badge"
-          href="https://www.credly.com/badges/0803862d-f325-4ea4-9b01-9cfc5996a36e/public_url"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image src={cswa} alt="" widths={[128, 256]} sizes="64px" loading="lazy" />
-          <span>
-            <strong>Certified SOLIDWORKS Design Associate</strong>
-            <span class="label">Dassault Systèmes · 2026</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- UMIEJĘTNOŚCI -->
-  <section id="umiejetnosci" class="section">
-    <div class="container split">
-      <h2 class="section-title" data-num="03">{t('skills.title')}</h2>
-      <dl class="skills">
-        {
-          text.skills.map((group) => (
-            <div>
-              <dt>{group.group}</dt>
-              <dd>{group.items.join(' · ')}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
   <!-- KONTAKT -->
   <section id="kontakt" class="section">
     <div class="container split">
-      <h2 class="section-title" data-num="04">{t('contact.title')}</h2>
+      <h2 class="section-title" data-num="02">{t('contact.title')}</h2>
       <div>
         <p class="contact-lead">{t('contact.lead')}</p>
         <div class="actions">
@@ -203,77 +162,6 @@ const projects = await getProjects(lang);
     margin-bottom: 0;
   }
 
-  .about-text {
-    display: grid;
-    gap: 20px;
-    font-size: 17px;
-    color: var(--text-muted);
-    max-width: 62ch;
-  }
-
-  .badge {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 8px;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition: border-color 200ms var(--ease);
-  }
-
-  .badge:hover {
-    border-color: var(--border-strong);
-  }
-
-  .badge :global(img) {
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-  }
-
-  .badge > span {
-    display: grid;
-    gap: 2px;
-  }
-
-  .badge strong {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .skills {
-    margin: 0;
-    display: grid;
-  }
-
-  .skills div {
-    display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .skills div:first-child {
-    padding-top: 0;
-  }
-
-  .skills div:last-child {
-    border-bottom: 0;
-  }
-
-  .skills dt {
-    font-weight: 500;
-  }
-
-  .skills dd {
-    margin: 0;
-    color: var(--text-muted);
-  }
-
   .contact-lead {
     font-size: 17px;
     color: var(--text-muted);
@@ -301,11 +189,6 @@ const projects = await getProjects(lang);
     .split {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
-    }
-
-    .skills div {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
     }
   }
 </style>
