@@ -1,0 +1,19 @@
+# Quick tunnel: losowy adres *.trycloudflare.com, nowy po każdym restarcie.
+# Po kupieniu domeny podmień ExecStart na wersję z nazwanym tunelem:
+#   ExecStart=/usr/local/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run
+[Unit]
+Description=Cloudflare Tunnel -> lokalny Caddy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --url http://localhost:80
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

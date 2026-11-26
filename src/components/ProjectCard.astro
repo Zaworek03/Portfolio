@@ -6,22 +6,28 @@ import { projectPath, useTranslations, type Lang } from '../i18n/ui';
 interface Props {
   project: LocalizedProject;
   lang: Lang;
+  /** Numer porządkowy karty, pokazywany na zdjęciu */
+  index: number;
 }
 
-const { project, lang } = Astro.props;
+const { project, lang, index } = Astro.props;
 const t = useTranslations(lang);
 const { title, summary, category, cover, coverAlt, date } = project.entry.data;
+const num = String(index + 1).padStart(2, '0');
 ---
 
 <article class="card">
   <div class="media">
     <Image src={cover} alt={coverAlt} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 480px" loading="lazy" />
+    <span class="num" aria-hidden="true">{num}</span>
   </div>
-  <p class="label">{t(`cat.${category}`)} · {date.getFullYear()}</p>
-  <h3>
-    <a href={projectPath(lang, project.slug)}>{title}</a>
-  </h3>
-  <p class="summary">{summary}</p>
+  <div class="body">
+    <p class="label">{t(`cat.${category}`)} · {date.getFullYear()}</p>
+    <h3>
+      <a href={projectPath(lang, project.slug)}>{title}</a>
+    </h3>
+    <p class="summary">{summary}</p>
+  </div>
 </article>
 
 <style>
@@ -29,14 +35,24 @@ const { title, summary, category, cover, coverAlt, date } = project.entry.data;
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    transition:
+      border-color 250ms var(--ease),
+      transform 250ms var(--ease);
+  }
+
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    transform: translateY(-2px);
   }
 
   .media {
-    aspect-ratio: 3 / 2;
-    margin-bottom: 8px;
-    background: var(--surface);
-    border-radius: var(--radius);
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--bg);
     overflow: hidden;
   }
 
@@ -48,11 +64,33 @@ const { title, summary, category, cover, coverAlt, date } = project.entry.data;
   }
 
   .card:hover .media :global(img) {
-    transform: scale(1.02);
+    transform: scale(1.03);
+  }
+
+  .num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
   }
 
   h3 {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   h3 a {
@@ -60,8 +98,7 @@ const { title, summary, category, cover, coverAlt, date } = project.entry.data;
   }
 
   .card:hover h3 a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--accent);
   }
 
   /* Cała karta klikalna, link pozostaje jednym elementem dla czytnika ekranu */
@@ -73,6 +110,7 @@ const { title, summary, category, cover, coverAlt, date } = project.entry.data;
 
   .summary {
     color: var(--text-muted);
-    font-size: 15px;
+    font-size: 14.5px;
+    line-height: 1.6;
   }
 </style>

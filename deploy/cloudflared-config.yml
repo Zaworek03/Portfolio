@@ -1,0 +1,13 @@
+# Szablon nazwanego tunelu — używany dopiero, gdy masz domenę w Cloudflare.
+# Setup:
+#   cloudflared tunnel login
+#   cloudflared tunnel create portfolio
+#   cloudflared tunnel route dns portfolio portfolio.twojadomena.pl
+# Potem wstaw ID tunelu poniżej i skopiuj ten plik do /etc/cloudflared/config.yml
+tunnel: WSTAW_ID_TUNELU
+credentials-file: /etc/cloudflared/WSTAW_ID_TUNELU.json
+
+ingress:
+  - hostname: portfolio.twojadomena.pl
+    service: http://localhost:80
+  - service: http_status:404

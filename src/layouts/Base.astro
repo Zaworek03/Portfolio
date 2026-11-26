@@ -48,7 +48,7 @@ const base = isHome ? '' : homePath(lang);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <script is:inline>
       (() => {
@@ -66,7 +66,7 @@ const base = isHome ? '' : homePath(lang);
     <header class="nav">
       <div class="container nav-inner">
         <a href={homePath(lang)} class="logo" aria-label={`${site.name} — ${t('nav.home')}`}>
-          {site.name}
+          {site.name}<span class="dot" aria-hidden="true">.</span>
         </a>
         <nav aria-label={t('nav.aria')}>
           <ul>
@@ -198,7 +198,7 @@ const base = isHome ? '' : homePath(lang);
         display: flex;
         align-items: center;
         gap: 24px;
-        height: 64px;
+        height: 72px;
       }
 
       .logo {
@@ -208,6 +208,10 @@ const base = isHome ? '' : homePath(lang);
         text-decoration: none;
         color: var(--text);
         transition: color 200ms var(--ease);
+      }
+
+      .logo .dot {
+        color: var(--accent);
       }
 
       .logo:hover {
@@ -250,11 +254,11 @@ const base = isHome ? '' : homePath(lang);
         border-radius: var(--radius);
         background: transparent;
         color: var(--text-muted);
-        font-size: 13px;
-        font-weight: 500;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
         text-decoration: none;
-        transition:
-          color 200ms var(--ease);
+        transition: color 200ms var(--ease);
       }
 
       .lang-switch:hover {
@@ -290,7 +294,6 @@ const base = isHome ? '' : homePath(lang);
 
       .footer {
         border-top: 1px solid var(--border);
-        background: var(--bg);
       }
 
       .footer-inner {
@@ -300,7 +303,8 @@ const base = isHome ? '' : homePath(lang);
         flex-wrap: wrap;
         padding-top: 24px;
         padding-bottom: 24px;
-        font-size: 13px;
+        font-family: var(--font-mono);
+        font-size: 12px;
         color: var(--text-muted);
       }
 

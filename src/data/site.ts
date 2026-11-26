@@ -9,8 +9,17 @@ export const site = {
 export const siteText = {
   pl: {
     role: 'Student mechatroniki',
-    tagline: 'Projektuję i buduję maszyny — od modelu CAD, przez elektronikę, po oprogramowanie sterownika.',
-    location: 'Polska',
+    tagline: 'Od modelu CAD, przez płytkę PCB, po kod sterownika. Interesuje mnie cały układ — nie pojedynczy element.',
+    // Nagłówek hero: dwie linie neutralne + linia w kolorze akcentu
+    headline: ['Projektuję', 'i buduję'],
+    headlineAccent: 'maszyny.',
+    // Pasek pod hero; pierwszy wpis liczy projekty automatycznie
+    statsProjects: 'projekty',
+    stats: [
+      { value: 'PLC + PCB', label: 'od zera do prototypu' },
+      { value: 'CSWA', label: 'certyfikat 2026' },
+    ],
+    location: 'Poznań, Polska',
     mailSubject: 'Portfolio',
     about: [
       'Studiuję mechatronikę na Politechnice Poznańskiej. Najbardziej lubię, gdy projekt przechodzi całą drogę: od szkicu i obliczeń, przez model 3D i płytkę PCB, aż po działający prototyp.',
@@ -25,8 +34,15 @@ export const siteText = {
   },
   en: {
     role: 'Mechatronics student',
-    tagline: 'I design and build machines — from CAD models, through electronics, to controller software.',
-    location: 'Poland',
+    tagline: 'From the CAD model, through the PCB, to controller code. I care about the whole system — not a single part of it.',
+    headline: ['I design', 'and build'],
+    headlineAccent: 'machines.',
+    statsProjects: 'projects',
+    stats: [
+      { value: 'PLC + PCB', label: 'from zero to prototype' },
+      { value: 'CSWA', label: 'certified 2026' },
+    ],
+    location: 'Poznań, Poland',
     mailSubject: 'Portfolio',
     about: [
       "I study mechatronics at Poznań University of Technology. I enjoy taking a project all the way: from sketches and calculations, through the 3D model and PCB, to a working prototype.",

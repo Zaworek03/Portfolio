@@ -6,7 +6,7 @@ Portfolio inżyniera mechatroniki zbudowane w [Astro](https://astro.build). Land
 
 ```bash
 npm install
-npm run dev      # podgląd na http://localhost:4321/Portfolio/
+npm run dev      # podgląd na http://localhost:4321/
 npm run build    # gotowa strona w folderze dist/
 ```
 
@@ -16,7 +16,7 @@ Imię i linki kontaktowe zmieniasz w `src/data/site.ts` (`site`), a opis, umiej�
 
 ## Języki
 
-Strona ma wersję polską (`/Portfolio/`) i angielską (`/Portfolio/en/`). Przy pierwszej wizycie wybierana jest na podstawie języka systemu/przeglądarki (polski → PL, każdy inny → EN). Przełącznik PL/EN w menu zapamiętuje wybór i ma pierwszeństwo przed wykrywaniem.
+Strona ma wersję polską (`/`) i angielską (`/en/`). Przy pierwszej wizycie wybierana jest na podstawie języka systemu/przeglądarki (polski → PL, każdy inny → EN). Przełącznik PL/EN w menu zapamiętuje wybór i ma pierwszeństwo przed wykrywaniem.
 
 ## Dodawanie projektu
 
@@ -57,4 +57,21 @@ Zdjęcia z telefonu przed dodaniem warto przepuścić przez kompresję bez metad
 
 ## Design
 
-Minimalistyczny, neutralny styl: font Inter, odcienie szarości, jasny i ciemny motyw. Kolory zmieniasz w `src/styles/global.css`.
+Techniczny styl „blueprint": siatka w tle, mono-labelki (JetBrains Mono), nagłówki Inter i jeden miętowy akcent. Jasny i ciemny motyw. Kolory, siatka i typografia siedzą w `src/styles/global.css`, teksty hero i pasek danych w `src/data/site.ts`.
+
+## Wdrożenie
+
+Strona stoi na własnym kontenerze LXC (Proxmox), wystawiona przez Cloudflare Tunnel.
+Instrukcja krok po kroku: [deploy/README.md](deploy/README.md).
+
+```bash
+pct exec 110 -- portfolio-update   # aktualizacja po pushu do main
+```
+
+Adres publiczny czytany jest z `/etc/portfolio-site-url` i wstrzykiwany do builda jako `SITE_URL`
+(trafia do linków `hreflang` i kanonicznych). Dopóki nie ma własnej domeny, tunel przydziela
+losowy adres `*.trycloudflare.com`, który zmienia się po każdym restarcie `cloudflared` —
+po restarcie trzeba zapisać nowy adres i przebudować. Po podpięciu domeny do Cloudflare
+przechodzi się na nazwany tunel i adres przestaje się zmieniać; obie konfiguracje są w `deploy/`.
+
+Build wymaga Node 20+ (wersję przypina `.node-version`).
