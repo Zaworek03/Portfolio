@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { site, siteText } from '../data/site';
 import { url } from '../data/url';
-import { aboutPath, homePath, useTranslations, type Lang } from '../i18n/ui';
+import { aboutPath, guidesPath, handPath, homePath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -98,6 +98,8 @@ const base = isHome ? '' : homePath(lang);
         </a>
         <nav aria-label={t('nav.aria')}>
           <ul>
+            <li><a href={handPath(lang)}>{t('nav.hand')}</a></li>
+            <li><a href={guidesPath(lang)}>{t('nav.guides')}</a></li>
             <li><a href={`${base}#projekty`}>{t('nav.projects')}</a></li>
             <li><a href={aboutPath(lang)}>{t('nav.about')}</a></li>
             <li><a href={`${base}#kontakt`}>{t('nav.contact')}</a></li>
@@ -127,7 +129,11 @@ const base = isHome ? '' : homePath(lang);
     <footer class="footer">
       <div class="container footer-inner">
         <span>© {new Date().getFullYear()} {site.name}</span>
-        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <nav class="footer-links" aria-label={t('nav.aria')}>
+          <a href={handPath(lang)}>{t('nav.hand')}</a>
+          <a href={guidesPath(lang)}>{t('nav.guides')}</a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
       </div>
     </footer>
 
@@ -322,6 +328,12 @@ const base = isHome ? '' : homePath(lang);
 
       .footer {
         border-top: 1px solid var(--border);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
       }
 
       .footer-inner {

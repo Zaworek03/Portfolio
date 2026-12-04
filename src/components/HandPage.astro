@@ -1,0 +1,280 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { hand } from '../data/hand';
+import { handPath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = hand[lang];
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(h.mailSubject)}`;
+---
+
+<Base lang={lang} alternate={handPath(lang === 'pl' ? 'en' : 'pl')} title={h.name} description={h.tagline}>
+  <section class="hero">
+    <div class="container">
+      <p class="chip">{h.badge}</p>
+      <h1>{h.name}</h1>
+      <p class="lead">{h.tagline}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={mailto}>{h.ctaPrimary}</a>
+        <a class="btn" href="#jak-dziala">{h.ctaSecondary}</a>
+      </div>
+      <!-- Miejsce na zdjęcie prototypu: wrzuć plik i podmień ten blok na <Image /> -->
+      <div class="stage" aria-hidden="true"><span>{h.photoNote}</span></div>
+    </div>
+  </section>
+
+  <div id="jak-dziala">
+    {
+      h.features.map((f) => (
+        <section class="section feature">
+          <div class="container feature-inner">
+            <div>
+              <p class="eyebrow">{f.eyebrow}</p>
+              <h2 class="section-title">{f.title}</h2>
+              <p class="lead">{f.body}</p>
+              <ul class="points">
+                {f.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="stage stage-small" aria-hidden="true"><span>{h.photoNote}</span></div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{h.specTitle}</h2>
+      <dl class="specs card-surface">
+        {
+          h.specs.map(([key, value]) => (
+            <div>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="label note">{h.specNote}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{h.roadmapTitle}</h2>
+      <ol class="roadmap">
+        {
+          h.roadmap.map((item) => (
+            <li class={`state-${item.state}`}>
+              <h3>{item.label}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta card-surface">
+        <h2>{h.ctaTitle}</h2>
+        <p class="lead">{h.ctaBody}</p>
+        <a class="btn btn-primary" href={mailto}>{h.ctaButton}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 72px 0 32px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 7vw, 80px);
+    margin: 20px 0 20px;
+  }
+
+  .hero .lead {
+    max-width: 46ch;
+    margin: 0 auto;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  /* Pusty kadr na zdjęcie prototypu — znika, gdy wstawisz <Image /> */
+  .stage {
+    display: grid;
+    place-items: center;
+    margin-top: 56px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-card);
+    border: 1px dashed var(--border-strong);
+    background:
+      radial-gradient(120% 80% at 50% 0%, var(--accent-soft), transparent 70%),
+      var(--surface);
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .stage-small {
+    margin-top: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .feature {
+    padding: 72px 0;
+  }
+
+  .feature-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+    gap: 48px;
+    align-items: center;
+  }
+
+  .feature:nth-of-type(even) .stage-small {
+    order: -1;
+  }
+
+  .section-title {
+    margin-bottom: 20px;
+  }
+
+  .points {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .points li {
+    padding-left: 26px;
+    position: relative;
+    color: var(--text-muted);
+  }
+
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .specs {
+    margin: 0;
+    padding: 8px 28px;
+  }
+
+  .specs div {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .specs div:last-child {
+    border-bottom: 0;
+  }
+
+  .specs dt {
+    font-weight: 500;
+  }
+
+  .specs dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .note {
+    margin-top: 16px;
+  }
+
+  .roadmap {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .roadmap li {
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border-strong);
+    border-radius: var(--radius);
+  }
+
+  .roadmap .state-done {
+    border-left-color: var(--accent);
+  }
+
+  .roadmap .state-wip {
+    border-left-color: var(--accent);
+    border-left-style: dashed;
+  }
+
+  .roadmap h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+
+  .roadmap p {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .cta {
+    padding: 64px 40px;
+    text-align: center;
+  }
+
+  .cta h2 {
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin-bottom: 16px;
+  }
+
+  .cta .lead {
+    max-width: 52ch;
+    margin: 0 auto 32px;
+  }
+
+  @media (max-width: 720px) {
+    .specs {
+      padding: 4px 20px;
+    }
+
+    .specs div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .cta {
+      padding: 40px 24px;
+    }
+  }
+</style>

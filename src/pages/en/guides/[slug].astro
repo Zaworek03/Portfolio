@@ -1,0 +1,13 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { getGuides } from '../../../i18n/guides';
+
+export async function getStaticPaths() {
+  const guides = await getGuides('en');
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+---
+
+<GuidePage lang="en" guide={guide} />

@@ -31,4 +31,17 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+const guides = defineCollection({
+  loader: glob({ pattern: '*/{pl,en}.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    /** Szacowany czas czytania w minutach */
+    minutes: z.number().default(5),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, guides };

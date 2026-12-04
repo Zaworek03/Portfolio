@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import { site, siteText } from '../data/site';
 import { getProjects } from '../i18n/projects';
-import { homePath, useTranslations, type Lang } from '../i18n/ui';
+import { guidesPath, handPath, homePath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -29,8 +29,8 @@ const projects = await getProjects(lang);
       </h1>
       <p class="lead">{text.tagline}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#projekty">{t('hero.cta')} <span aria-hidden="true">→</span></a>
-        <a class="btn" href="#kontakt">{t('hero.contact')}</a>
+        <a class="btn btn-primary" href={handPath(lang)}>{t('hero.hand')} <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#projekty">{t('hero.cta')}</a>
       </div>
       <dl class="stats">
         <div>
@@ -46,6 +46,30 @@ const projects = await getProjects(lang);
           ))
         }
       </dl>
+    </div>
+  </section>
+
+  <!-- KAFLE: ręka + poradniki -->
+  <section class="tiles">
+    <div class="container tiles-grid">
+      <a class="tile" href={handPath(lang)}>
+        <div class="tile-media" aria-hidden="true"><span class="chip">{t('hand.tile.badge')}</span></div>
+        <div class="tile-body">
+          <p class="label">{t('hand.tile.tagline')}</p>
+          <h2>{t('nav.hand')}</h2>
+          <p class="tile-desc">{t('hand.tile.desc')}</p>
+          <span class="tile-cta">{t('hand.tile.cta')} →</span>
+        </div>
+      </a>
+      <a class="tile" href={guidesPath(lang)}>
+        <div class="tile-media tile-media-alt" aria-hidden="true"><span class="chip">{t('guides.tile.badge')}</span></div>
+        <div class="tile-body">
+          <p class="label">{t('guides.tile.tagline')}</p>
+          <h2>{t('nav.guides')}</h2>
+          <p class="tile-desc">{t('guides.tile.desc')}</p>
+          <span class="tile-cta">{t('guides.tile.cta')} →</span>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -77,6 +101,71 @@ const projects = await getProjects(lang);
 </Base>
 
 <style>
+  /* Dwa kafle produktowe pod hero */
+  .tiles {
+    padding: 8px 0 72px;
+  }
+
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 24px;
+  }
+
+  .tile {
+    overflow: hidden;
+    text-decoration: none;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    transition:
+      border-color 200ms var(--ease),
+      transform 300ms var(--ease);
+  }
+
+  .tile:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  /* Kadr na zdjęcie: podmień tło na <Image />, gdy będą fotki */
+  .tile-media {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px;
+    aspect-ratio: 16 / 10;
+    background:
+      radial-gradient(100% 90% at 20% 10%, var(--accent-soft), transparent 70%),
+      var(--surface);
+  }
+
+  .tile-media-alt {
+    background:
+      radial-gradient(100% 90% at 80% 10%, var(--accent-soft), transparent 70%),
+      var(--surface);
+  }
+
+  .tile-body {
+    padding: 28px;
+  }
+
+  .tile-body h2 {
+    font-size: 28px;
+    margin: 8px 0 12px;
+  }
+
+  .tile-desc {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .tile-cta {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
   .hero {
     padding: 104px 0 96px;
   }

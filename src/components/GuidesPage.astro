@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import { getGuides } from '../i18n/guides';
+import { guidePath, guidesPath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const guides = await getGuides(lang);
+const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
+const fmt = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' });
+---
+
+<Base
+  lang={lang}
+  alternate={guidesPath(lang === 'pl' ? 'en' : 'pl')}
+  title={t('guides.title')}
+  description={t('guides.lead')}
+>
+  <section class="head">
+    <div class="container">
+      <p class="eyebrow">{t('nav.guides')}</p>
+      <h1>{t('guides.title')}</h1>
+      <p class="lead">{t('guides.lead')}</p>
+    </div>
+  </section>
+
+  <section class="list-section">
+    <div class="container">
+      <ul class="list">
+        {
+          guides.map((guide) => (
+            <li class="item card-surface">
+              <p class="label">
+                {fmt.format(guide.entry.data.date)} · {guide.entry.data.minutes} {t('guide.min')}
+              </p>
+              <h2>
+                <a href={guidePath(lang, guide.slug)}>{guide.entry.data.title}</a>
+              </h2>
+              <p class="summary">{guide.entry.data.summary}</p>
+              <ul class="tags">
+                {guide.entry.data.tags.map((tag) => (
+                  <li class="tag">{tag}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding: 72px 0 40px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    max-width: 48ch;
+  }
+
+  .list-section {
+    padding-bottom: 104px;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+  }
+
+  .item {
+    position: relative;
+    padding: 32px;
+    transition: border-color 200ms var(--ease);
+  }
+
+  .item:hover {
+    border-color: var(--border-strong);
+  }
+
+  .item h2 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    margin: 10px 0 12px;
+  }
+
+  .item h2 a {
+    text-decoration: none;
+  }
+
+  /* Cała karta klikalna, link zostaje jednym elementem dla czytnika ekranu */
+  .item h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .summary {
+    color: var(--text-muted);
+    max-width: 70ch;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+  }
+
+  @media (max-width: 720px) {
+    .item {
+      padding: 24px;
+    }
+  }
+</style>

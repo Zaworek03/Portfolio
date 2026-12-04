@@ -10,6 +10,21 @@ export type Category = (typeof categoryKeys)[number];
 export const ui = {
   pl: {
     'nav.projects': 'Projekty',
+    'nav.hand': 'Ręka robotyczna',
+    'nav.guides': 'Poradniki',
+    'hero.hand': 'Poznaj rękę',
+    'hand.tile.badge': 'Projekt inżynierski',
+    'hand.tile.tagline': 'Ścięgnowa dłoń z serwami Feetech',
+    'hand.tile.desc': 'Drukowana 3D ręka sterowana z ESP32-S3 — panel w przeglądarce, kalibracja i ochrona serw w firmware.',
+    'hand.tile.cta': 'Poznaj rękę',
+    'guides.tile.badge': 'Nowe wpisy',
+    'guides.tile.tagline': 'Praktyczne notatki z warsztatu',
+    'guides.tile.desc': 'Jak robię rzeczy, które robię: ESP32-S3, własne PCB, serwa, PLC. Krok po kroku, bez lania wody.',
+    'guides.tile.cta': 'Czytaj poradniki',
+    'guides.title': 'Poradniki',
+    'guides.lead': 'Krótkie, konkretne instrukcje z rzeczy, które sam zbudowałem.',
+    'guide.back': 'Wszystkie poradniki',
+    'guide.min': 'min',
     'nav.about': 'O mnie',
     'nav.contact': 'Kontakt',
     'nav.aria': 'Główna nawigacja',
@@ -45,6 +60,21 @@ export const ui = {
   },
   en: {
     'nav.projects': 'Projects',
+    'nav.hand': 'Robotic hand',
+    'nav.guides': 'Guides',
+    'hero.hand': 'Meet the hand',
+    'hand.tile.badge': 'Engineering thesis project',
+    'hand.tile.tagline': 'Tendon-driven hand on Feetech servos',
+    'hand.tile.desc': '3D-printed hand driven by an ESP32-S3 — browser panel, calibration and servo protection in firmware.',
+    'hand.tile.cta': 'Meet the hand',
+    'guides.tile.badge': 'New posts',
+    'guides.tile.tagline': 'Practical notes from the bench',
+    'guides.tile.desc': 'How I build what I build: ESP32-S3, custom PCBs, servos, PLCs. Step by step, no filler.',
+    'guides.tile.cta': 'Read the guides',
+    'guides.title': 'Guides',
+    'guides.lead': 'Short, concrete write-ups from things I actually built.',
+    'guide.back': 'All guides',
+    'guide.min': 'min',
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'nav.aria': 'Main navigation',
@@ -94,4 +124,16 @@ export function aboutPath(lang: Lang) {
 
 export function projectPath(lang: Lang, slug: string) {
   return url(lang === 'pl' ? `projekty/${slug}/` : `en/projects/${slug}/`);
+}
+
+export function handPath(lang: Lang) {
+  return url(lang === 'pl' ? 'reka/' : 'en/hand/');
+}
+
+export function guidesPath(lang: Lang) {
+  return url(lang === 'pl' ? 'poradniki/' : 'en/guides/');
+}
+
+export function guidePath(lang: Lang, slug: string) {
+  return url(lang === 'pl' ? `poradniki/${slug}/` : `en/guides/${slug}/`);
 }

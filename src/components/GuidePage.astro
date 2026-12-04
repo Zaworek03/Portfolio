@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { LocalizedGuide } from '../i18n/guides';
+import { guidePath, guidesPath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  guide: LocalizedGuide;
+}
+
+const { lang, guide } = Astro.props;
+const t = useTranslations(lang);
+const { title, summary, date, minutes, tags } = guide.entry.data;
+const { Content } = await render(guide.entry);
+const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
+const dateLabel = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+---
+
+<Base
+  lang={lang}
+  alternate={guidePath(lang === 'pl' ? 'en' : 'pl', guide.slug)}
+  title={title}
+  description={summary}
+>
+  <article>
+    <header class="head">
+      <div class="container">
+        <a class="back" href={guidesPath(lang)}>← {t('guide.back')}</a>
+        <h1>{title}</h1>
+        <p class="lead">{summary}</p>
+        <p class="label meta">{dateLabel} · {minutes} {t('guide.min')}</p>
+        <ul class="tags">
+          {tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      </div>
+    </header>
+
+    <div class="container body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding: 48px 0 40px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 24px;
+    color: var(--text-muted);
+    font-size: 15px;
+    text-decoration: none;
+    transition: color 200ms var(--ease);
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    margin-bottom: 20px;
+    max-width: 22ch;
+  }
+
+  .lead {
+    max-width: 58ch;
+  }
+
+  .meta {
+    margin-top: 20px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+
+  .body {
+    padding-bottom: 104px;
+  }
+</style>
